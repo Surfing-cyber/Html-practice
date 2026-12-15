@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Website</title>
+</head>
+<body>
+  <h1>Hello, Internet!</h1>
+  
+  <!-- Links your JavaScript file to the webpage -->
+  <script src="script.js"></script>
+</body>
+</html>
