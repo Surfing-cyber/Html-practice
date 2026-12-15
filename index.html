@@ -69,15 +69,22 @@
       if (!symbol) return;
       resultDiv.innerHTML = 'Fetching...';
 
-      // Full Finnhub Quote Endpoint
-      const url = 'https://finnhub.io' + '/api/v1/quote?symbol=' + symbol + '&token=' + API_KEY;
-
+      // Build URL safely piece-by-piece
+      const protocol = 'https://';
+      const host = 'finnhub.io';
+      const path = '/api/v1/quote';
+      const query = `?symbol=${encodeURIComponent(symbol)}&token=${API_KEY}`;
+      const fullUrl = protocol + host + path + query;
 
       try {
-        const response = await fetch(url);
+        const response = await fetch(fullUrl);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} - ${response.statusText}`);
+        }
+
         const data = await response.json();
 
-        // Finnhub returns c: 0 if the ticker symbol is invalid
         if (!data.c || data.c === 0) {
           resultDiv.innerHTML = `<p style="color:#dc2626;">Ticker "${symbol}" not found.</p>`;
           return;
@@ -103,12 +110,13 @@
           </div>
         `;
       } catch (error) {
-        resultDiv.innerHTML = `<p style="color:#dc2626;">Error loading stock data.</p>`;
-        console.error(error);
+        resultDiv.innerHTML = `
+          <p style="color:#dc2626;"><strong>Error:</strong> ${error.message}</p>
+          <p style="font-size:12px; color:#666; word-break:break-all;">Tried URL: ${fullUrl}</p>
+        `;
       }
     }
 
-    // Load AAPL automatically when the page opens
     fetchStock();
   </script>
 
