@@ -70,7 +70,8 @@
       resultDiv.innerHTML = 'Fetching...';
 
       // Full Finnhub Quote Endpoint
-      const url = `https://finnhub.io{symbol}&token=${API_KEY}`;
+      const url = 'https://finnhub.io' + '/api/v1/quote?symbol=' + symbol + '&token=' + API_KEY;
+
 
       try {
         const response = await fetch(url);
